@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiermat — Charte graphique v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Courier+Prime&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ivoire:       #F7F5F0;
+      --ivoire-fonce: #EDE9DF;
+      --noir:         #131302;
+      --vert:         #879A89;
+      --vert-fonce:   #3E5240;
+      --vert-clair:   #D6DED7;
+      --or:           #7A6A34;
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --mono:   'Courier Prime', Courier, monospace;
+      --sans:   'Jost', system-ui, sans-serif;
+    }
+    body {
+      background: #1A1A1A;
+      font-family: var(--sans);
+      padding: 32px;
+      min-height: 100vh;
+    }
+    /* ── TITRE PAGE ──────────────────────────────── */
+    .page-title {
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: .25em;
+      color: #879A89;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    /* ── GRILLE BENTO ────────────────────────────── */
+    .bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto;
+      gap: 10px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .cell {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #879A89;
+      margin-bottom: 8px;
+    }
+
+    /* ── CELLULE 1 : Identité ─────────────────────── */
+    .cell-identite {
+      grid-column: 1 / 3;
+      background: var(--ivoire);
+      border: 1px solid #E0DDD6;
+      padding: 32px 36px;
+      min-height: 160px;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 400;
+      letter-spacing: .22em;
+      color: var(--noir);
+      line-height: 1;
+      margin-top: 8px;
+    }
+    .brand-star { color: var(--or); font-size: 14px; vertical-align: super; }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--noir);
+      opacity: .65;
+      letter-spacing: .08em;
+      margin-top: 14px;
+      line-height: 1.8;
+    }
+
+    /* ── CELLULE 2 : Palette ─────────────────────── */
+    .cell-palette {
+      grid-column: 3 / 4;
+      grid-row: 1 / 3;
+      background: #1E1B1C;
+      padding: 20px 18px;
+    }
+    .swatch { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .swatch-dot {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    }
+    .swatch-hex { font-family: var(--mono); font-size: 10px; color: #D6DED7; }
+    .swatch-name { font-family: var(--mono); font-size: 10px; color: #879A89; }
+
+    /* ── CELLULE 3 : Texture ─────────────────────── */
+    .cell-texture {
+      grid-column: 1 / 2;
+      background: var(--ivoire-fonce);
+      min-height: 120px;
+      position: relative;
+    }
+
+    /* ── CELLULE 4 : Typographie ─────────────────── */
+    .cell-typo {
+      grid-column: 2 / 3;
+      background: var(--ivoire);
+      border: 1px solid #E0DDD6;
+      padding: 20px;
+      min-height: 120px;
+    }
+    .typo-h1 {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400; /* corrigé : 300→400 */
+      color: var(--noir);
+      letter-spacing: .05em;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+    .typo-h1-italic {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--or);
+    }
+    .typo-body {
+      font-family: var(--sans); /* Jost pour le corps */
+      font-size: 15px;
+      color: var(--noir);
+      opacity: .7;
+      margin-top: 8px;
+      line-height: 1.75;
+    }
+    .typo-label {
+      font-family: var(--mono);
+      font-size: 12px; /* corrigé : 10→12px */
+      color: var(--vert-fonce);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* ── CELLULE 5 : Motif ───────────────────────── */
+    .cell-motif {
+      grid-column: 1 / 2;
+      background: var(--noir);
+      min-height: 120px;
+    }
+
+    /* ── CELLULE 6 : Interface mockup ────────────── */
+    .cell-ui {
+      grid-column: 2 / 4;
+      background: var(--ivoire);
+      border: 1px solid #E0DDD6;
+      padding: 18px 20px;
+      min-height: 120px;
+    }
+    .ui-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--or);
+      margin-top: 6px;
+    }
+    .ui-nav-logo {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: .2em;
+      color: var(--noir);
+    }
+    .ui-nav-links {
+      display: flex;
+      gap: 16px;
+    }
+    .ui-nav-links span {
+      font-family: var(--mono);
+      font-size: 12px; /* corrigé : 10→12px */
+      color: var(--noir);
+    }
+    .ui-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ui-btn-primary {
+      background: var(--or); /* corrigé : #131302→#7A6A34 */
+      border-radius: 3px;
+      padding: 7px 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ivoire);
+    }
+    .ui-btn-ghost {
+      border: 1px solid var(--noir); /* corrigé : #879A89→#131302 */
+      border-radius: 3px;
+      padding: 7px 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--noir);
+    }
+
+    /* ── CELLULE 7 : Mots-clés ───────────────────── */
+    .cell-mots {
+      grid-column: 1 / 3;
+      background: var(--vert-fonce); /* corrigé : #879A89→#3E5240 pour WCAG */
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+    .mot {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--ivoire); /* contraste ~6:1 ✓ */
+    }
+    .mot-sep { color: var(--vert-clair); font-size: 18px; }
+
+    /* ── CELLULE 8 : Or kaki ─────────────────────── */
+    .cell-or {
+      grid-column: 3 / 4;
+      background: var(--or);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .or-star {
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--ivoire);
+      letter-spacing: .2em;
+    }
+    .or-hex {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ivoire);
+      opacity: .7;
+      margin-top: 6px;
+    }
+
+    /* ── CELLULE 9 : Règles typo ─────────────────── */
+    .cell-rules {
+      grid-column: 1 / 4;
+      background: var(--ivoire-fonce);
+      border: 1px solid #E0DDD6;
+      padding: 28px 32px;
+    }
+    .rules-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .18em;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .rules-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .rules-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--vert-fonce);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 0 16px 10px 0;
+      border-bottom: 1px solid #D6DED7;
+    }
+    .rules-table td {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--noir);
+      padding: 10px 16px 10px 0;
+      border-bottom: 1px solid #E8E5DD;
+      vertical-align: middle;
+    }
+    .rules-table tr:last-child td { border-bottom: none; }
+    .tag-fix {
+      display: inline-block;
+      background: #E8F0E8;
+      color: #3E5240;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 6px;
+      letter-spacing: .04em;
+    }
+    .tag-warn {
+      display: inline-block;
+      background: #FFF3E0;
+      color: #8B5E00;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 6px;
+    }
+
+    /* ── CELLULE 10 : Contraste ──────────────────── */
+    .cell-contrast {
+      grid-column: 1 / 4;
+      background: var(--ivoire);
+      border: 1px solid #E0DDD6;
+      padding: 28px 32px;
+    }
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .contrast-card {
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .contrast-sample {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 400;
+    }
+    .contrast-info {
+      font-family: var(--mono);
+      font-size: 10px;
+      opacity: .75;
+    }
+    .badge-pass {
+      display: inline-block;
+      background: #D4EDDA;
+      color: #155724;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .badge-fail {
+      display: inline-block;
+      background: #F8D7DA;
+      color: #721C24;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .badge-fix {
+      display: inline-block;
+      background: #D4EDDA;
+      color: #155724;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* ── CELLULE 11 : Import CSS ─────────────────── */
+    .cell-code {
+      grid-column: 1 / 4;
+      background: #1A1A14;
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .code-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #879A89;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .code-block {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #D6DED7;
+      line-height: 1.8;
+    }
+    .code-comment { color: #879A89; }
+    .code-tag { color: #7A6A34; }
+    .code-attr { color: #D6DED7; }
+    .code-val { color: #A8C5A8; }
+  </style>
+</head>
+<body>
+
+<p class="page-title">Hiermat — Charte graphique v2 · Corrigée WCAG AA</p>
+
+<div class="bento">
+
+  <!-- 1. Identité -->
+  <div class="cell cell-identite">
+    <div class="label">Identité</div>
+    <div class="brand-name">HIERMAT<span class="brand-star">✦</span></div>
+    <div class="brand-sub">Meubles vintage chinés<br>et revalorisés pour vous</div>
+  </div>
+
+  <!-- 2. Palette -->
+  <div class="cell cell-palette">
+    <div class="label" style="color:#879A89;">Palette</div>
+    <div style="margin-top:8px;">
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#F7F5F0;border:1px solid #555;"></div>
+        <div><div class="swatch-hex">#F7F5F0</div><div class="swatch-name">Ivoire · fond</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#EDE9DF;border:1px solid #555;"></div>
+        <div><div class="swatch-hex">#EDE9DF</div><div class="swatch-name">Ivoire foncé</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#131302;"></div>
+        <div><div class="swatch-hex">#131302</div><div class="swatch-name">Noir olive</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#7A6A34;"></div>
+        <div><div class="swatch-hex">#7A6A34</div><div class="swatch-name" style="color:#7A6A34;">Or kaki ✦</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#879A89;"></div>
+        <div><div class="swatch-hex">#879A89</div><div class="swatch-name">Vert sauge</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#3E5240;"></div>
+        <div><div class="swatch-hex">#3E5240</div><div class="swatch-name">Vert foncé</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#D6DED7;border:1px solid #888;"></div>
+        <div><div class="swatch-hex">#D6DED7</div><div class="swatch-name">Sauge clair</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Texture -->
+  <div class="cell cell-texture">
+    <svg width="100%" height="120" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice">
+      <rect width="220" height="120" fill="#EDE9DF"/>
+      <g stroke="#C8BFA8" stroke-width="0.6" fill="none" opacity="0.6">
+        <line x1="0" y1="0" x2="220" y2="220"/>
+        <line x1="20" y1="0" x2="220" y2="200"/>
+        <line x1="40" y1="0" x2="220" y2="180"/>
+        <line x1="60" y1="0" x2="220" y2="160"/>
+        <line x1="80" y1="0" x2="220" y2="140"/>
+        <line x1="100" y1="0" x2="220" y2="120"/>
+        <line x1="120" y1="0" x2="220" y2="100"/>
+        <line x1="140" y1="0" x2="220" y2="80"/>
+        <line x1="160" y1="0" x2="220" y2="60"/>
+        <line x1="0" y1="20" x2="200" y2="220"/>
+        <line x1="0" y1="40" x2="180" y2="220"/>
+        <line x1="0" y1="60" x2="160" y2="220"/>
+        <line x1="0" y1="80" x2="140" y2="220"/>
+      </g>
+      <text x="12" y="108" font-family="monospace" font-size="9" fill="#A89870" opacity="0.6" letter-spacing="2">texture · chiné</text>
+    </svg>
+  </div>
+
+  <!-- 4. Typographie -->
+  <div class="cell cell-typo">
+    <div class="label">Typographie</div>
+    <div class="typo-h1">Titre <span class="typo-h1-italic">éditorial</span></div>
+    <div class="typo-body">Corps de texte lisible — Jost 16px</div>
+    <div class="typo-label">Label · Navigation · 12px</div>
+  </div>
+
+  <!-- 5. Motif étoile -->
+  <div class="cell cell-motif">
+    <svg width="100%" height="120" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice">
+      <rect width="220" height="120" fill="#131302"/>
+      <g fill="#7A6A34" opacity="0.9">
+        <polygon points="110,22 114,40 132,40 118,52 123,70 110,58 97,70 102,52 88,40 106,40"
+                 transform="translate(0,-4)"/>
+      </g>
+      <g fill="#879A89" opacity="0.22">
+        <polygon points="38,78 40,86 48,86 42,91 44,99 38,94 32,99 34,91 28,86 36,86"/>
+        <polygon points="178,32 180,40 188,40 182,45 184,53 178,48 172,53 174,45 168,40 176,40"/>
+        <polygon points="188,90 189,95 194,95 190,98 191,103 188,100 185,103 186,98 182,95 187,95"/>
+      </g>
+      <text x="12" y="112" font-family="monospace" font-size="9" fill="#7A6A34" opacity="0.5" letter-spacing="2">motif · signature</text>
+    </svg>
+  </div>
+
+  <!-- 6. Interface mockup -->
+  <div class="cell cell-ui">
+    <div class="label">Interface</div>
+    <div class="ui-nav">
+      <div class="ui-nav-logo">HIERMAT ✦</div>
+      <div class="ui-nav-links">
+        <span>Pièces</span>
+        <span>Chinées</span>
+        <span>Contact</span>
+      </div>
+    </div>
+    <div class="ui-buttons">
+      <div class="ui-btn-primary">Voir les pièces</div>
+      <div class="ui-btn-ghost">Notre démarche</div>
+    </div>
+  </div>
+
+  <!-- 7. Mots-clés -->
+  <div class="cell cell-mots">
+    <span class="mot">Vintage</span>
+    <span class="mot-sep">·</span>
+    <span class="mot">Chiné</span>
+    <span class="mot-sep">·</span>
+    <span class="mot">Revalorisé</span>
+    <span class="mot-sep">·</span>
+    <span class="mot">Singulier</span>
+  </div>
+
+  <!-- 8. Or kaki -->
+  <div class="cell cell-or">
+    <div class="or-star">✦</div>
+    <div class="or-hex">#7A6A34 · Or kaki</div>
+  </div>
+
+  <!-- 9. Règles typographiques -->
+  <div class="cell cell-rules">
+    <div class="rules-title">Règles typographiques</div>
+    <table class="rules-table">
+      <thead>
+        <tr>
+          <th>Élément</th>
+          <th>Police</th>
+          <th>Weight</th>
+          <th>Taille</th>
+          <th>Style</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>H1</td>
+          <td>Cormorant Garamond</td>
+          <td><strong>400</strong> <span class="tag-fix">corrigé 300→400</span></td>
+          <td>48–56px</td>
+          <td>italic</td>
+        </tr>
+        <tr>
+          <td>H2</td>
+          <td>Cormorant Garamond</td>
+          <td>400</td>
+          <td>30–36px</td>
+          <td>roman</td>
+        </tr>
+        <tr>
+          <td>H3</td>
+          <td>Cormorant Garamond</td>
+          <td>400</td>
+          <td>22–26px</td>
+          <td>roman</td>
+        </tr>
+        <tr>
+          <td>Citation / accroche</td>
+          <td>Cormorant Garamond</td>
+          <td>300</td>
+          <td>20–24px</td>
+          <td>italic</td>
+        </tr>
+        <tr>
+          <td>Corps de texte</td>
+          <td><strong>Jost</strong> <span class="tag-fix">nouveau</span></td>
+          <td>300–400</td>
+          <td><strong>16px</strong> <span class="tag-fix">corrigé 13→16px</span></td>
+          <td>roman</td>
+        </tr>
+        <tr>
+          <td>Navigation / labels</td>
+          <td>Courier Prime</td>
+          <td>400</td>
+          <td><strong>12px</strong> <span class="tag-fix">corrigé 10→12px</span></td>
+          <td>MAJUSCULES</td>
+        </tr>
+        <tr>
+          <td>Boutons</td>
+          <td>Courier Prime</td>
+          <td>400</td>
+          <td>12px</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Prix / accents</td>
+          <td>Courier Prime</td>
+          <td>400</td>
+          <td>14px</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 10. Contraste WCAG -->
+  <div class="cell cell-contrast">
+    <div class="rules-title">Contraste WCAG AA · Corrections</div>
+    <div class="contrast-grid">
+
+      <div class="contrast-card" style="background:#F7F5F0; border:1px solid #E0DDD6;">
+        <div class="contrast-sample" style="color:#131302;">#131302 sur Ivoire</div>
+        <div class="contrast-info" style="color:#131302;">Ratio ≈ 18:1</div>
+        <span class="badge-pass">✓ AAA</span>
+      </div>
+
+      <div class="contrast-card" style="background:#7A6A34;">
+        <div class="contrast-sample" style="color:#F7F5F0;">#F7F5F0 sur Or kaki</div>
+        <div class="contrast-info" style="color:#F7F5F0;">Ratio ≈ 5.8:1</div>
+        <span class="badge-pass">✓ AA</span>
+      </div>
+
+      <div class="contrast-card" style="background:#3E5240;">
+        <div class="contrast-sample" style="color:#F7F5F0;">#F7F5F0 sur Vert foncé</div>
+        <div class="contrast-info" style="color:#D6DED7;">Ratio ≈ 6.1:1</div>
+        <span class="badge-fix">✓ AA · corrigé</span>
+      </div>
+
+      <div class="contrast-card" style="background:#879A89; border:1px solid #7A8B7C;">
+        <div style="font-family:var(--sans);font-size:13px;color:#F7F5F0;">⚠ Ivoire sur Vert sauge</div>
+        <div style="font-family:var(--mono);font-size:10px;color:#F7F5F0;opacity:.8;">Ratio ≈ 2.6:1 — ÉCHEC</div>
+        <div style="font-family:var(--sans);font-size:13px;color:#131302;margin-top:8px;">✓ Noir sur Vert sauge</div>
+        <div style="font-family:var(--mono);font-size:10px;color:#131302;opacity:.8;">Ratio ≈ 7.2:1 — OK si utilisé</div>
+        <span class="badge-fail">Usage texte évité</span>
+      </div>
+
+    </div>
+    <p style="font-family:var(--mono);font-size:11px;color:#879A89;margin-top:16px;line-height:1.6;">
+      ⚠ Le Vert sauge #879A89 est réservé aux <strong>éléments décoratifs et icônes</strong> uniquement — pas comme fond de texte.
+    </p>
+  </div>
+
+  <!-- 11. Import Google Fonts -->
+  <div class="cell cell-code">
+    <div class="code-label">Google Fonts · Import &lt;head&gt;</div>
+    <div class="code-block">
+      <span class="code-comment">&lt;!-- Preconnect pour performance --&gt;</span><br>
+      <span class="code-tag">&lt;link</span> <span class="code-attr">rel=</span><span class="code-val">"preconnect"</span> <span class="code-attr">href=</span><span class="code-val">"https://fonts.googleapis.com"</span><span class="code-tag">&gt;</span><br>
+      <span class="code-tag">&lt;link</span> <span class="code-attr">rel=</span><span class="code-val">"preconnect"</span> <span class="code-attr">href=</span><span class="code-val">"https://fonts.gstatic.com"</span> <span class="code-attr">crossorigin</span><span class="code-tag">&gt;</span><br>
+      <span class="code-comment">&lt;!-- Cormorant Garamond (titres) + Courier Prime (labels) + Jost (corps) --&gt;</span><br>
+      <span class="code-tag">&lt;link</span> <span class="code-attr">href=</span><span class="code-val">"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&amp;family=Courier+Prime&amp;family=Jost:wght@300;400&amp;display=swap"</span> <span class="code-attr">rel=</span><span class="code-val">"stylesheet"</span><span class="code-tag">&gt;</span>
+    </div>
+    <div style="margin-top:16px;border-top:1px solid #2a2a24;padding-top:14px;">
+      <div class="code-label">Variables CSS</div>
+      <div class="code-block">
+        <span class="code-attr">--serif:</span> <span class="code-val">'Cormorant Garamond', Georgia, serif;</span><br>
+        <span class="code-attr">--mono: </span> <span class="code-val">'Courier Prime', Courier, monospace;</span><br>
+        <span class="code-attr">--sans: </span> <span class="code-val">'Jost', system-ui, sans-serif;</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /bento -->
+
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiermat — Maquette page d'accueil v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Jost ajouté pour le corps de texte : humaniste, léger, lisible -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Courier+Prime&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivoire:       #F7F5F0;
+      --ivoire-fonce: #EDE9DF;
+      --noir:         #131302;
+      --vert:         #879A89;
+      --vert-fonce:   #3E5240;
+      --vert-clair:   #D6DED7;
+      --or:           #7A6A34;
+      /* Polices */
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --mono:   'Courier Prime', Courier, monospace;
+      --sans:   'Jost', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--ivoire);
+      color: var(--noir);
+      font-family: var(--sans); /* corps long → Jost, lisible */
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────────── */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 40px;
+      border-bottom: 2px solid var(--or);
+      background: var(--ivoire);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400; /* FIX: 300→400, plus lisible */
+      letter-spacing: .22em;
+      color: var(--noir);
+    }
+    .nav-star { color: var(--or); font-size: 10px; vertical-align: super; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--noir);
+      text-decoration: none;
+      letter-spacing: .06em;
+      /* FIX: opacity .65 supprimée — trop faible pour WCAG sur fond ivoire */
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--or); }
+    .nav-cta {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--or);
+      padding: 8px 18px;
+      color: var(--ivoire);
+      text-decoration: none;
+      letter-spacing: .08em;
+      border-radius: 3px;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--vert-fonce); }
+
+    /* ── HERO ────────────────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+    }
+    .hero-left {
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--ivoire);
+      border-right: 1px solid #E0DDD6;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px; /* FIX: 10px→12px */
+      letter-spacing: .2em;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 400; /* FIX: 300→400 — plus de présence, meilleure lisibilité */
+      line-height: 1.1;
+      color: var(--noir);
+      margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; color: var(--or); }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 16px; /* FIX: 13px→16px */
+      color: #4a4a40;
+      line-height: 1.8;
+      margin-bottom: 36px;
+      max-width: 340px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--or);
+      color: var(--ivoire);
+      padding: 13px 30px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: var(--vert-fonce); }
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid var(--noir);
+      color: var(--noir);
+      padding: 12px 20px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-decoration: none;
+      margin-left: 12px;
+      border-radius: 3px;
+      transition: all .2s;
+    }
+    .btn-ghost:hover { background: var(--noir); color: var(--ivoire); }
+    .hero-right {
+      background: var(--vert-clair);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-svg { width: 100%; height: 100%; min-height: 420px; }
+
+    /* ── BANDEAU ─────────────────────────────────────────────────── */
+    .bandeau {
+      background: var(--vert-fonce);
+      padding: 13px 40px;
+      display: flex;
+      gap: 36px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .bandeau-item {
+      font-family: var(--mono);
+      font-size: 12px; /* FIX: 11px→12px */
+      color: var(--vert-clair);
+      letter-spacing: .15em;
+      white-space: nowrap;
+    }
+    .bandeau-sep { color: var(--or); }
+
+    /* ── INTRO ───────────────────────────────────────────────────── */
+    .intro {
+      padding: 64px 40px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 60px;
+      border-bottom: 1px solid #E0DDD6;
+      align-items: start;
+      background: var(--ivoire);
+    }
+    .intro-label {
+      font-family: var(--mono);
+      font-size: 12px; /* FIX: 10px→12px */
+      letter-spacing: .2em;
+      color: var(--or);
+      text-transform: uppercase;
+      padding-top: 6px;
+    }
+    .intro-text {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--noir);
+    }
+    .intro-text span { color: var(--or); font-style: italic; }
+
+    /* ── PRESTATIONS ─────────────────────────────────────────────── */
+    /* Nouvelle section : les 3 offres de service */
+    .prestations {
+      padding: 64px 40px;
+      background: var(--ivoire-fonce);
+      border-bottom: 1px solid #E0DDD6;
+    }
+    .prestations-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .prestations-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .2em;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .prestations-title {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--noir);
+    }
+    .presta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .presta-card {
+      background: var(--ivoire);
+      border: 1px solid #E0DDD6;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .presta-num {
+      font-family: var(--serif);
+      font-size: 48px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--or);
+      line-height: 1;
+    }
+    .presta-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--noir);
+    }
+    .presta-desc {
+      font-family: var(--sans);
+      font-size: 15px; /* légèrement réduit car carte */
+      color: #4a4a40;
+      line-height: 1.75;
+      flex: 1;
+    }
+    .presta-steps {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .presta-step {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--or);
+      border: 1px solid var(--or);
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: .04em;
+    }
+
+    /* ── PIÈCES ──────────────────────────────────────────────────── */
+    .pieces {
+      padding: 48px 40px;
+      background: var(--ivoire);
+    }
+    .pieces-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+    }
+    .pieces-title {
+      font-family: var(--mono);
+      font-size: 12px; /* FIX: 11px→12px */
+      letter-spacing: .18em;
+      color: var(--vert-fonce);
+      text-transform: uppercase;
+    }
+    .pieces-voir {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--or);
+      letter-spacing: .06em;
+      text-decoration: none;
+      border-bottom: 1px solid var(--or);
+      padding-bottom: 1px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--ivoire);
+      border: 1px solid #E0DDD6;
+      overflow: hidden;
+    }
+    .card-img {
+      width: 100%;
+      background: var(--ivoire-fonce);
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-body { padding: 18px; }
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 12px; /* FIX: 10px→12px */
+      color: var(--vert-fonce);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .card-name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400; /* FIX: 300→400 */
+      color: var(--noir);
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-family: var(--sans);
+      font-size: 14px; /* FIX: 11px→14px (carte, espace limité) */
+      color: #4a4a40;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .card-price {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--or);
+      letter-spacing: .04em;
+    }
+
+    /* ── SIGNATURE ───────────────────────────────────────────────── */
+    /*
+      FIX WCAG CRITIQUE :
+      #F7F5F0 sur #879A89 = ratio 2.6:1 → ÉCHEC
+      Correction : fond → #3E5240, ratio #F7F5F0 sur #3E5240 ≈ 6.1:1 ✓
+    */
+    .signature {
+      background: var(--vert-fonce); /* FIX: #879A89 → #3E5240 */
+      padding: 56px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .sig-quote {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ivoire);
+      line-height: 1.4;
+    }
+    .sig-author {
+      margin-top: 16px;
+      font-size: 14px; /* FIX: 12px→14px pour lisibilité */
+      font-style: normal;
+      font-family: var(--mono);
+      opacity: .75; /* FIX: .6→.75 */
+      letter-spacing: .06em;
+      color: var(--ivoire);
+    }
+    .sig-right { display: flex; flex-direction: column; gap: 16px; }
+    .sig-item {
+      border-top: 1px solid rgba(247,245,240,0.25);
+      padding-top: 14px;
+    }
+    .sig-item-label {
+      font-family: var(--mono);
+      font-size: 12px; /* FIX: 10px→12px */
+      letter-spacing: .15em;
+      color: var(--vert-clair); /* FIX: var(--or) sur fond sombre → vert clair */
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sig-item-text {
+      font-family: var(--sans);
+      font-size: 15px; /* FIX: 13px→15px */
+      color: var(--ivoire);
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────────── */
+    .footer {
+      border-top: 3px solid var(--or);
+      padding: 28px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--ivoire);
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 400; /* FIX: 300→400 */
+      letter-spacing: .22em;
+      color: var(--noir);
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 12px; /* FIX: 10px→12px */
+      color: var(--vert-fonce);
+      letter-spacing: .08em;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav { padding: 16px 20px; }
+      .nav-links { display: none; } /* navigation mobile → hamburger à implémenter */
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 240px; }
+      .hero-left { padding: 40px 20px; }
+      .hero-title { font-size: 36px; }
+
+      .bandeau { gap: 16px; padding: 12px 20px; }
+      .bandeau-item { font-size: 11px; }
+
+      .intro { grid-template-columns: 1fr; gap: 16px; padding: 40px 20px; }
+      .intro-text { font-size: 22px; }
+
+      .prestations { padding: 40px 20px; }
+      .presta-grid { grid-template-columns: 1fr; gap: 16px; }
+
+      .pieces { padding: 40px 20px; }
+      .grid { grid-template-columns: 1fr; }
+
+      .signature { grid-template-columns: 1fr; gap: 32px; padding: 40px 20px; }
+      .sig-quote { font-size: 24px; }
+
+      .footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ──────────────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-logo">HIERMAT<span class="nav-star">✦</span></div>
+  <div class="nav-links">
+    <a href="#">Pièces</a>
+    <a href="#">Chinées</a>
+    <a href="#">Revalorisées</a>
+    <a href="#">Notre histoire</a>
+  </div>
+  <a href="#" class="nav-cta">Nous contacter</a>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Meubles vintage · Alsace</div>
+    <h1 class="hero-title">Chaque pièce<br>a une <em>histoire</em><br>à raconter.</h1>
+    <p class="hero-sub">Des meubles chinés, sélectionnés avec soin et revalorisés à la main — pour donner une seconde vie à ce qui mérite d'être gardé.</p>
+    <div>
+      <a href="#" class="btn-primary">Voir les pièces</a>
+      <a href="#" class="btn-ghost">Notre démarche</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg class="hero-svg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="420" fill="#D6DED7"/>
+      <g stroke="#B8C4BA" stroke-width="0.5" opacity="0.5">
+        <line x1="0" y1="0" x2="400" y2="400"/><line x1="40" y1="0" x2="400" y2="360"/>
+        <line x1="80" y1="0" x2="400" y2="320"/><line x1="120" y1="0" x2="400" y2="280"/>
+        <line x1="160" y1="0" x2="400" y2="240"/><line x1="200" y1="0" x2="400" y2="200"/>
+        <line x1="0" y1="40" x2="360" y2="400"/><line x1="0" y1="80" x2="320" y2="400"/>
+        <line x1="0" y1="120" x2="280" y2="400"/><line x1="0" y1="160" x2="240" y2="400"/>
+        <line x1="0" y1="200" x2="200" y2="400"/><line x1="0" y1="240" x2="160" y2="400"/>
+      </g>
+      <rect x="40" y="310" width="320" height="5" rx="2" fill="#879A89" opacity="0.4"/>
+      <!-- Buffet -->
+      <rect x="110" y="210" width="180" height="100" rx="3" fill="#C8BFA8" stroke="#A89870" stroke-width="1"/>
+      <rect x="118" y="220" width="76" height="36" rx="2" fill="#B8AF98" stroke="#A89870" stroke-width="0.7"/>
+      <rect x="206" y="220" width="76" height="36" rx="2" fill="#B8AF98" stroke="#A89870" stroke-width="0.7"/>
+      <rect x="118" y="264" width="164" height="36" rx="2" fill="#B8AF98" stroke="#A89870" stroke-width="0.7"/>
+      <circle cx="156" cy="238" r="4" fill="#7A6A34"/>
+      <circle cx="244" cy="238" r="4" fill="#7A6A34"/>
+      <circle cx="200" cy="282" r="4" fill="#7A6A34"/>
+      <rect x="120" y="308" width="10" height="10" rx="1" fill="#A89870"/>
+      <rect x="270" y="308" width="10" height="10" rx="1" fill="#A89870"/>
+      <!-- Lampe -->
+      <rect x="68" y="260" width="8" height="52" rx="2" fill="#A89870"/>
+      <ellipse cx="72" cy="258" rx="22" ry="14" fill="#C8BFA8" stroke="#A89870" stroke-width="0.8"/>
+      <rect x="60" y="308" width="24" height="6" rx="2" fill="#A89870"/>
+      <!-- Plante -->
+      <rect x="314" y="286" width="18" height="26" rx="3" fill="#3E5240" stroke="#627566" stroke-width="0.8"/>
+      <ellipse cx="323" cy="283" rx="16" ry="10" fill="#3E5240" opacity="0.9"/>
+      <path d="M310 270 Q323 255 336 262" stroke="#627566" stroke-width="1.2" fill="none"/>
+      <path d="M308 278 Q316 260 328 270" stroke="#627566" stroke-width="1" fill="none"/>
+      <!-- Tableau -->
+      <rect x="150" y="140" width="100" height="70" rx="2" fill="#F7F5F0" stroke="#D6DED7" stroke-width="1"/>
+      <rect x="158" y="148" width="84" height="54" rx="1" fill="#EDE9DF"/>
+      <line x1="165" y1="175" x2="235" y2="175" stroke="#D6DED7" stroke-width="0.8"/>
+      <circle cx="200" cy="165" r="10" fill="#D6DED7" opacity="0.6"/>
+      <!-- Étoiles décoratives -->
+      <text x="190" y="320" font-size="11" fill="#7A6A34" opacity="0.8" font-family="serif">✦</text>
+      <text x="340" y="180" font-size="9" fill="#7A6A34" opacity="0.5" font-family="serif">✦</text>
+      <text x="58" y="230" font-size="8" fill="#7A6A34" opacity="0.4" font-family="serif">✦</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ── BANDEAU ─────────────────────────────────────────────────── -->
+<div class="bandeau">
+  <span class="bandeau-item">MEUBLES VINTAGE</span>
+  <span class="bandeau-sep">✦</span>
+  <span class="bandeau-item">CHINÉS AVEC SOIN</span>
+  <span class="bandeau-sep">✦</span>
+  <span class="bandeau-item">REVALORISÉS À LA MAIN</span>
+  <span class="bandeau-sep">✦</span>
+  <span class="bandeau-item">PIÈCES UNIQUES</span>
+  <span class="bandeau-sep">✦</span>
+  <span class="bandeau-item">SECOND SOUFFLE</span>
+</div>
+
+<!-- ── INTRO ──────────────────────────────────────────────────── -->
+<section class="intro">
+  <div class="intro-label">Notre démarche</div>
+  <div class="intro-text">
+    Hier &amp; Mat, c'est l'art de <span>chiner, restaurer et sublimer</span> des meubles qui ont traversé le temps. Chaque pièce est unique, choisie pour son caractère, sa patine et son potentiel.
+  </div>
+</section>
+
+<!-- ── PRESTATIONS ────────────────────────────────────────────── -->
+<section class="prestations">
+  <div class="prestations-header">
+    <div class="prestations-label">Comment ça marche</div>
+    <h2 class="prestations-title">Trois façons de travailler ensemble</h2>
+  </div>
+  <div class="presta-grid">
+
+    <div class="presta-card">
+      <div class="presta-num">01</div>
+      <div class="presta-name">La pièce chinée</div>
+      <p class="presta-desc">
+        Elle chine et relooke un meuble vintage — il n'attend plus que vous. Chaque pièce est disponible immédiatement, restaurée et prête à trouver sa place.
+      </p>
+      <div class="presta-steps">
+        <span class="presta-step">Chinage</span>
+        <span class="presta-step">Relooking</span>
+        <span class="presta-step">Vous achetez</span>
+      </div>
+    </div>
+
+    <div class="presta-card">
+      <div class="presta-num">02</div>
+      <div class="presta-name">Votre meuble relooké</div>
+      <p class="presta-desc">
+        Vous déposez un meuble qui vous tient à cœur. Elle le restaure, le sublime et le revend pour vous — à sa juste valeur.
+      </p>
+      <div class="presta-steps">
+        <span class="presta-step">Vous déposez</span>
+        <span class="presta-step">Relooking</span>
+        <span class="presta-step">Elle revend</span>
+      </div>
+    </div>
+
+    <div class="presta-card">
+      <div class="presta-num">03</div>
+      <div class="presta-name">Clé en main</div>
+      <p class="presta-desc">
+        Vous avez un meuble précis en tête. Elle chine, relooke selon vos envies et vous livre une pièce unique — créée rien que pour vous.
+      </p>
+      <div class="presta-steps">
+        <span class="presta-step">Chinage</span>
+        <span class="presta-step">Relooking</span>
+        <span class="presta-step">Livraison</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PIÈCES ─────────────────────────────────────────────────── -->
+<section class="pieces">
+  <div class="pieces-header">
+    <div class="pieces-title">Pièces disponibles</div>
+    <a href="#" class="pieces-voir">Voir tout →</a>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img">
+        <svg width="100%" height="160" viewBox="0 0 260 160">
+          <rect width="260" height="160" fill="#EDE9DF"/>
+          <rect x="40" y="70" width="180" height="70" rx="2" fill="#D4C9A8" stroke="#B8A880" stroke-width="1"/>
+          <line x1="130" y1="70" x2="130" y2="140" stroke="#B8A880" stroke-width="0.8"/>
+          <circle cx="105" cy="105" r="5" fill="#7A6A34"/>
+          <circle cx="155" cy="105" r="5" fill="#7A6A34"/>
+          <rect x="46" y="136" width="12" height="8" rx="1" fill="#B8A880"/>
+          <rect x="202" y="136" width="12" height="8" rx="1" fill="#B8A880"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Buffet</div>
+        <div class="card-name">Buffet Henri II</div>
+        <p class="card-desc">Chêne massif, restauré à la cire naturelle.</p>
+        <div class="card-price">✦ 480 €</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <svg width="100%" height="160" viewBox="0 0 260 160">
+          <rect width="260" height="160" fill="#D6DED7"/>
+          <rect x="90" y="80" width="80" height="50" rx="2" fill="#D4C9A8" stroke="#B8A880" stroke-width="1"/>
+          <rect x="96" y="30" width="68" height="52" rx="8" fill="#C8BFA8" stroke="#B8A880" stroke-width="1"/>
+          <rect x="90" y="128" width="8" height="22" rx="2" fill="#B8A880"/>
+          <rect x="162" y="128" width="8" height="22" rx="2" fill="#B8A880"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Assise</div>
+        <div class="card-name">Fauteuil club</div>
+        <p class="card-desc">Velours vert restauré, pieds laqués noir.</p>
+        <div class="card-price">✦ 320 €</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <svg width="100%" height="160" viewBox="0 0 260 160">
+          <rect width="260" height="160" fill="#EDE9DF"/>
+          <rect x="70" y="50" width="120" height="90" rx="2" fill="#D4C9A8" stroke="#B8A880" stroke-width="1"/>
+          <rect x="76" y="56" width="108" height="40" rx="1" fill="#C8BFA8" stroke="#B8A880" stroke-width="0.6"/>
+          <line x1="70" y1="96" x2="190" y2="96" stroke="#B8A880" stroke-width="0.8"/>
+          <rect x="76" y="100" width="50" height="32" rx="1" fill="#C8BFA8" stroke="#B8A880" stroke-width="0.6"/>
+          <rect x="134" y="100" width="50" height="32" rx="1" fill="#C8BFA8" stroke="#B8A880" stroke-width="0.6"/>
+          <circle cx="101" cy="116" r="4" fill="#7A6A34"/>
+          <circle cx="159" cy="116" r="4" fill="#7A6A34"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Rangement</div>
+        <div class="card-name">Secrétaire 1950</div>
+        <p class="card-desc">Bois fruitier, quincaillerie d'origine.</p>
+        <div class="card-price">✦ 390 €</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SIGNATURE ─────────────────────────────────────────────── -->
+<section class="signature">
+  <div class="sig-quote">
+    « Chiner, c'est écouter<br>ce que les objets<br>ont à dire. »
+    <div class="sig-author">— Hier &amp; Mat</div>
+  </div>
+  <div class="sig-right">
+    <div class="sig-item">
+      <div class="sig-item-label">Chinage</div>
+      <p class="sig-item-text">Sélection rigoureuse dans les brocantes, ventes aux enchères et greniers de la région.</p>
+    </div>
+    <div class="sig-item">
+      <div class="sig-item-label">Restauration</div>
+      <p class="sig-item-text">Travail à la main : ponçage, cire naturelle, retissage, peinture à l'ancienne.</p>
+    </div>
+    <div class="sig-item">
+      <div class="sig-item-label">Pièces uniques</div>
+      <p class="sig-item-text">Chaque meuble est une pièce unique — jamais reproduite, jamais copiée.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-logo">HIERMAT ✦</div>
+  <div class="footer-copy">Meubles vintage chinés et revalorisés pour vous</div>
+</footer>
+
+</body>
+</html>
