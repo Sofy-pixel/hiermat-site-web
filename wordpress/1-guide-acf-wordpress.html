@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiermat — Guide ACF & Relooking Meubles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Courier+Prime&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ivoire:       #F7F5F0;
+      --ivoire-fonce: #EDE9DF;
+      --noir:         #131302;
+      --vert:         #879A89;
+      --vert-fonce:   #3E5240;
+      --vert-clair:   #D6DED7;
+      --or:           #7A6A34;
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --mono:   'Courier Prime', Courier, monospace;
+      --sans:   'Jost', system-ui, sans-serif;
+    }
+    body {
+      background: var(--ivoire);
+      color: var(--noir);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.75;
+      padding: 40px 20px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+
+    /* ── HEADER ── */
+    .guide-header {
+      border-bottom: 2px solid var(--or);
+      padding-bottom: 24px;
+      margin-bottom: 48px;
+    }
+    .guide-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--vert);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 400;
+      letter-spacing: .06em;
+      color: var(--noir);
+      line-height: 1.2;
+    }
+    .guide-intro {
+      margin-top: 16px;
+      color: var(--noir);
+      opacity: .75;
+      max-width: 620px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 56px;
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .18em;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--noir);
+      margin-bottom: 20px;
+      border-left: 3px solid var(--or);
+      padding-left: 16px;
+    }
+    h3 {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: .08em;
+      color: var(--vert-fonce);
+      text-transform: uppercase;
+      margin: 24px 0 10px;
+    }
+
+    /* ── ÉTAPES ── */
+    .steps { list-style: none; counter-reset: step-counter; }
+    .steps li {
+      counter-increment: step-counter;
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+    .steps li::before {
+      content: counter(step-counter);
+      font-family: var(--mono);
+      font-size: 11px;
+      min-width: 26px;
+      height: 26px;
+      background: var(--or);
+      color: var(--ivoire);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .steps li p { flex: 1; }
+
+    /* ── CHEMIN ADMIN ── */
+    .path {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--ivoire-fonce);
+      border: 1px solid #D6D1C7;
+      border-radius: 4px;
+      padding: 3px 8px;
+      display: inline-block;
+    }
+    .path .sep { color: var(--or); margin: 0 4px; }
+
+    /* ── CHAMPS TABLE ── */
+    .fields-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .fields-table th {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      background: var(--ivoire-fonce);
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 2px solid var(--or);
+    }
+    .fields-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #E0DDD6;
+      vertical-align: top;
+    }
+    .fields-table tr:last-child td { border-bottom: none; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--vert-clair);
+      color: var(--vert-fonce);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .tag-or {
+      background: #E8E0C8;
+      color: var(--or);
+    }
+
+    /* ── CODE BLOC ── */
+    .code-block {
+      background: #1E1B1C;
+      color: #D6DED7;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      padding: 20px 24px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 16px 0;
+      border-left: 3px solid var(--or);
+    }
+    .code-block .c { color: #879A89; } /* commentaire */
+    .code-block .k { color: #B5CEA8; } /* mot-clé */
+    .code-block .s { color: #CE9178; } /* string */
+    .code-block .fn { color: #DCDCAA; } /* fonction */
+    .code-block .v { color: #9CDCFE; } /* variable */
+
+    /* ── BADGES APERCU ── */
+    .badge-preview {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+    .badge-disponible { background: var(--or); color: var(--ivoire); }
+    .badge-vendu      { background: #5A5A5A; color: var(--ivoire); opacity: .7; }
+    .badge-reserve    { background: var(--vert-fonce); color: var(--ivoire); }
+    .badge-encours    { background: var(--vert); color: var(--ivoire); }
+
+    /* ── NOTE ── */
+    .note {
+      background: #E8E0C8;
+      border-left: 3px solid var(--or);
+      padding: 14px 18px;
+      border-radius: 0 4px 4px 0;
+      font-size: 14px;
+      margin: 16px 0;
+    }
+    .note strong { font-family: var(--mono); font-size: 11px; letter-spacing:.08em; text-transform: uppercase; color: var(--or); display: block; margin-bottom: 4px; }
+
+    /* ── CARD APERCU FILTRE ── */
+    .filter-demo {
+      background: white;
+      border: 1px solid #E0DDD6;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+    .filter-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-select {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 8px 14px;
+      border: 1px solid var(--or);
+      border-radius: 4px;
+      background: var(--ivoire);
+      color: var(--noir);
+      cursor: pointer;
+    }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .product-card {
+      border: 1px solid #E0DDD6;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img {
+      height: 100px;
+      background: var(--ivoire-fonce);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--vert);
+    }
+    .product-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+    .product-info { padding: 10px 12px; }
+    .product-name { font-family: var(--serif); font-size: 15px; }
+    .product-type { font-family: var(--mono); font-size: 10px; color: var(--vert); margin-top: 2px; }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--ivoire-fonce);
+      border: 1px solid #D6D1C7;
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+    }
+    .toc-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--vert);
+      margin-bottom: 12px;
+    }
+    .toc ol { padding-left: 18px; }
+    .toc li { margin-bottom: 6px; font-size: 14px; }
+    .toc a { color: var(--or); text-decoration: none; font-family: var(--mono); font-size: 13px; }
+    .toc a:hover { text-decoration: underline; }
+
+    hr { border: none; border-top: 1px solid #E0DDD6; margin: 40px 0; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="guide-header">
+    <div class="guide-label">Hiermat — Guide technique</div>
+    <h1>Page Relooking Meubles<br>Configuration WordPress + ACF</h1>
+    <p class="guide-intro">
+      Guide complet pour créer la page filtrée, configurer les champs ACF et ajouter des badges
+      sur les fiches meubles — sans extension supplémentaire.
+    </p>
+  </div>
+
+  <!-- TABLE DES MATIÈRES -->
+  <div class="toc">
+    <div class="toc-title">Sommaire</div>
+    <ol>
+      <li><a href="#s1">Créer le Custom Post Type "Meubles"</a></li>
+      <li><a href="#s2">Configurer les champs ACF</a></li>
+      <li><a href="#s3">Saisir un meuble (workflow)</a></li>
+      <li><a href="#s4">Système de badges (sans plugin)</a></li>
+      <li><a href="#s5">Page Relooking avec filtres</a></li>
+      <li><a href="#s6">Intégrer dans le thème</a></li>
+    </ol>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 1 : CPT -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <div class="section" id="s1">
+    <div class="section-num">Étape 01</div>
+    <h2>Créer le Custom Post Type "Meubles"</h2>
+    <p>WordPress ne sait pas nativement ce qu'est un "meuble". Il faut lui apprendre via un Custom Post Type (CPT). Pas besoin de plugin : 3 lignes de code dans <code class="path">functions.php</code>.</p>
+
+    <h3>Où coller le code</h3>
+    <ol class="steps">
+      <li><p>Dans WordPress Admin, aller dans <span class="path">Apparence <span class="sep">›</span> Éditeur de thème <span class="sep">›</span> functions.php</span></p></li>
+      <li><p>Ou utiliser un plugin enfant-thème. Coller le code du fichier <strong>2-functions-relooking.php</strong> fourni.</p></li>
+      <li><p>Sauvegarder. Le menu "Meubles" apparaît dans la barre latérale gauche de WordPress.</p></li>
+    </ol>
+
+    <div class="note">
+      <strong>Conseil</strong>
+      Utiliser un thème enfant (child theme) pour ne pas perdre les modifications lors des mises à jour du thème principal.
+    </div>
+
+    <p>Après ajout du code, le menu WordPress affichera :</p>
+    <div class="code-block">
+<span class="c">// Ce que vous verrez dans l'admin WP :</span>
+📁 Meubles
+   ├── Tous les meubles
+   ├── Ajouter un meuble
+   └── Catégories meubles
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 2 : ACF -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <div class="section" id="s2">
+    <div class="section-num">Étape 02</div>
+    <h2>Configurer les champs ACF</h2>
+    <p>ACF (Advanced Custom Fields) permet d'ajouter des champs personnalisés à la fiche meuble : type, statut, prix, photos avant/après.</p>
+
+    <h3>Créer le groupe de champs</h3>
+    <ol class="steps">
+      <li><p>Dans le menu WordPress aller sur <span class="path">ACF <span class="sep">›</span> Groupes de champs <span class="sep">›</span> + Ajouter</span></p></li>
+      <li><p>Nommer le groupe : <strong>"Fiche Meuble Relooking"</strong></p></li>
+      <li><p>Dans "Règles d'affichage", choisir : <strong>Type de publication → est égal à → Meuble</strong></p></li>
+      <li><p>Cliquer sur <strong>"+ Ajouter un champ"</strong> et créer les champs ci-dessous</p></li>
+      <li><p>Cliquer sur <strong>Publier</strong> en haut à droite</p></li>
+    </ol>
+
+    <h3>Champs à créer (dans l'ordre)</h3>
+    <table class="fields-table">
+      <thead>
+        <tr>
+          <th>Nom du champ</th>
+          <th>Clé (slug)</th>
+          <th>Type ACF</th>
+          <th>Options</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Type de meuble</strong></td>
+          <td><span class="tag">type_meuble</span></td>
+          <td><span class="tag tag-or">Sélection</span></td>
+          <td>Chaise, Fauteuil, Table, Commode, Armoire, Buffet, Autre</td>
+        </tr>
+        <tr>
+          <td><strong>Statut</strong></td>
+          <td><span class="tag">statut_meuble</span></td>
+          <td><span class="tag tag-or">Sélection</span></td>
+          <td>Disponible, Réservé, Vendu, En cours</td>
+        </tr>
+        <tr>
+          <td><strong>Prix</strong></td>
+          <td><span class="tag">prix_meuble</span></td>
+          <td><span class="tag tag-or">Nombre</span></td>
+          <td>Préfixe : vide / Suffixe : €</td>
+        </tr>
+        <tr>
+          <td><strong>Description des travaux</strong></td>
+          <td><span class="tag">travaux_description</span></td>
+          <td><span class="tag tag-or">Zone de texte</span></td>
+          <td>Lignes : 3</td>
+        </tr>
+        <tr>
+          <td><strong>Photo Avant</strong></td>
+          <td><span class="tag">photo_avant</span></td>
+          <td><span class="tag tag-or">Image</span></td>
+          <td>Retourner : URL de l'image</td>
+        </tr>
+        <tr>
+          <td><strong>Photo Après</strong></td>
+          <td><span class="tag">photo_apres</span></td>
+          <td><span class="tag tag-or">Image</span></td>
+          <td>Retourner : URL de l'image</td>
+        </tr>
+        <tr>
+          <td><strong>Galerie travaux</strong></td>
+          <td><span class="tag">galerie_meuble</span></td>
+          <td><span class="tag tag-or">Galerie</span></td>
+          <td>Retourner : Array</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Configuration du champ "Statut" en détail</h3>
+    <ol class="steps">
+      <li><p>Type : <strong>Sélection</strong></p></li>
+      <li><p>Étiquette du champ : <strong>Statut</strong></p></li>
+      <li><p>Nom du champ : <strong>statut_meuble</strong></p></li>
+      <li><p>Dans "Choix", saisir exactement ceci (une option par ligne) :</p></li>
+    </ol>
+    <div class="code-block">disponible : Disponible
+reserve : Réservé
+vendu : Vendu
+en_cours : En cours de relooking</div>
+    <p style="margin-top:8px; font-size:14px;">Le format est <code>valeur : Étiquette</code>. La valeur (à gauche) est ce qui est stocké en base, l'étiquette (à droite) est affichée.</p>
+
+    <h3>Configuration du champ "Type de meuble" en détail</h3>
+    <div class="code-block">chaise : Chaise
+fauteuil : Fauteuil
+table : Table
+commode : Commode
+armoire : Armoire
+buffet : Buffet
+autre : Autre</div>
+  </div>
+
+  <hr>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 3 : WORKFLOW SAISIE -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <div class="section" id="s3">
+    <div class="section-num">Étape 03</div>
+    <h2>Saisir un meuble (workflow quotidien)</h2>
+    <ol class="steps">
+      <li><p>Aller dans <span class="path">Meubles <span class="sep">›</span> Ajouter un meuble</span></p></li>
+      <li><p>Saisir le <strong>titre</strong> du meuble (ex : "Commode Art Déco patinée ivoire")</p></li>
+      <li><p>Remplir l'<strong>image à la une</strong> (photo principale après relooking)</p></li>
+      <li><p>Descendre dans les champs ACF et remplir : Type, Statut, Prix, Description</p></li>
+      <li><p>Ajouter les photos Avant / Après dans les champs dédiés</p></li>
+      <li><p>Cliquer <strong>Publier</strong>. Le meuble apparaît automatiquement sur la page relooking avec son badge.</p></li>
+    </ol>
+
+    <div class="note">
+      <strong>Astuce</strong>
+      Pour changer le statut d'un meuble vendu : ouvrir la fiche, changer "Statut" → "Vendu", mettre à jour. Le badge sur le site se met à jour instantanément.
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 4 : BADGES -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <div class="section" id="s4">
+    <div class="section-num">Étape 04</div>
+    <h2>Système de badges (sans plugin)</h2>
+    <p>Les badges sont générés en PHP depuis le champ ACF <code class="tag">statut_meuble</code>. Voici l'aperçu visuel :</p>
+
+    <div class="badge-preview">
+      <span class="badge badge-disponible">Disponible</span>
+      <span class="badge badge-reserve">Réservé</span>
+      <span class="badge badge-encours">En cours</span>
+      <span class="badge badge-vendu">Vendu</span>
+    </div>
+
+    <h3>Couleurs des badges</h3>
+    <table class="fields-table">
+      <thead>
+        <tr><th>Statut</th><th>Fond</th><th>Texte</th><th>Signification visuelle</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge badge-disponible">Disponible</span></td><td><code>#7A6A34</code> (or)</td><td><code>#F7F5F0</code> (ivoire)</td><td>Priorité haute — mise en avant</td></tr>
+        <tr><td><span class="badge badge-reserve">Réservé</span></td><td><code>#3E5240</code> (vert foncé)</td><td><code>#F7F5F0</code> (ivoire)</td><td>En attente — attention</td></tr>
+        <tr><td><span class="badge badge-encours">En cours</span></td><td><code>#879A89</code> (vert)</td><td><code>#F7F5F0</code> (ivoire)</td><td>En production</td></tr>
+        <tr><td><span class="badge badge-vendu" style="opacity:1;">Vendu</span></td><td><code>#5A5A5A</code> (gris)</td><td><code>#F7F5F0</code> (ivoire)</td><td>Terminé — discret</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Le badge en PHP — fonction helper</h3>
+    <p>La fonction <code>hiermat_badge_statut()</code> est dans le fichier <strong>2-functions-relooking.php</strong>. Elle lit le champ ACF et retourne le HTML du badge :</p>
+    <div class="code-block"><span class="c">// Appel dans n'importe quel template :</span>
+<span class="fn">echo</span> <span class="fn">hiermat_badge_statut</span>( <span class="fn">get_the_ID</span>() );
+
+<span class="c">// Résultat HTML généré :</span>
+&lt;span class=<span class="s">"hiermat-badge statut-disponible"</span>&gt;Disponible&lt;/span&gt;</div>
+
+    <div class="note">
+      <strong>Pas de plugin nécessaire</strong>
+      Le badge est une simple balise &lt;span&gt; avec une classe CSS. Tout est géré par le fichier functions.php et une feuille de style.
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 5 : PAGE FILTRÉE -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <div class="section" id="s5">
+    <div class="section-num">Étape 05</div>
+    <h2>Page Relooking avec filtres</h2>
+
+    <h3>Aperçu du résultat final</h3>
+    <div class="filter-demo">
+      <div class="filter-bar">
+        <select class="filter-select">
+          <option>Tous les meubles</option>
+          <option>Chaise</option><option>Fauteuil</option>
+          <option>Table</option><option>Commode</option>
+        </select>
+        <select class="filter-select">
+          <option>Tous les statuts</option>
+          <option>Disponible</option><option>Réservé</option>
+          <option>En cours</option><option>Vendu</option>
+        </select>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img">photo meuble</div>
+          <span class="product-badge badge-disponible">Disponible</span>
+          <div class="product-info">
+            <div class="product-name">Commode Art Déco</div>
+            <div class="product-type">Commode · 380 €</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">photo meuble</div>
+          <span class="product-badge badge-reserve">Réservé</span>
+          <div class="product-info">
+            <div class="product-name">Fauteuil bergère</div>
+            <div class="product-type">Fauteuil · 220 €</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">photo meuble</div>
+          <span class="product-badge badge-encours">En cours</span>
+          <div class="product-info">
+            <div class="product-name">Table basse laquée</div>
+            <div class="product-type">Table · 150 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Créer la page dans WordPress</h3>
+    <ol class="steps">
+      <li><p>Aller dans <span class="path">Pages <span class="sep">›</span> Ajouter</span> et nommer la page <strong>"Relooking Meubles"</strong></p></li>
+      <li><p>Dans "Attributs de page" (colonne de droite), choisir le modèle : <strong>"Page Relooking Meubles"</strong></p></li>
+      <li><p>Publier la page. Le filtre et la grille s'affichent automatiquement depuis le template.</p></li>
+    </ol>
+
+    <div class="note">
+      <strong>Modèle de page</strong>
+      Le fichier <strong>3-page-relooking-meubles.php</strong> doit être placé dans le dossier de votre thème WordPress (ou thème enfant). WordPress le détectera automatiquement.
+    </div>
+
+    <h3>Le filtre fonctionne comment ?</h3>
+    <p>Les filtres sont gérés en JavaScript côté client — pas de rechargement de page. Au chargement, tous les meubles sont dans le DOM. Quand l'utilisateur sélectionne un type ou un statut, le JS masque/affiche les cartes via des attributs <code>data-type</code> et <code>data-statut</code>. C'est léger, rapide, sans AJAX.</p>
+  </div>
+
+  <hr>
+
+  <!-- ─────────────────────────────────────────────────────── -->
+  <!-- SECTION 6 : INTÉGRATION -->
+  <!-- ─────────────────────────────────────────────────────── -->
+  <div class="section" id="s6">
+    <div class="section-num">Étape 06</div>
+    <h2>Intégrer dans le thème WordPress</h2>
+
+    <h3>Fichiers fournis et où les placer</h3>
+    <table class="fields-table">
+      <thead>
+        <tr><th>Fichier fourni</th><th>Où le placer</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>2-functions-relooking.php</strong></td>
+          <td><span class="path">wp-content/themes/votre-theme/functions.php</span></td>
+          <td>Copier-coller le contenu à la fin du fichier existant</td>
+        </tr>
+        <tr>
+          <td><strong>3-page-relooking-meubles.php</strong></td>
+          <td><span class="path">wp-content/themes/votre-theme/</span></td>
+          <td>Copier le fichier entier dans le dossier du thème</td>
+        </tr>
+        <tr>
+          <td><strong>4-relooking-style.css</strong></td>
+          <td><span class="path">wp-content/themes/votre-theme/</span></td>
+          <td>Copier, ou intégrer dans style.css du thème</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Ordre des opérations</h3>
+    <ol class="steps">
+      <li><p>Copier le contenu de <strong>2-functions-relooking.php</strong> dans <code>functions.php</code> de ton thème</p></li>
+      <li><p>Copier <strong>3-page-relooking-meubles.php</strong> dans le dossier du thème</p></li>
+      <li><p>Copier <strong>4-relooking-style.css</strong> dans le dossier du thème (ou ajouter son contenu dans <code>style.css</code>)</p></li>
+      <li><p>Vider le cache WordPress si tu utilises un plugin de cache</p></li>
+      <li><p>Créer la page "Relooking Meubles" avec le bon modèle (voir étape 05)</p></li>
+      <li><p>Ajouter 2-3 meubles de test via <span class="path">Meubles <span class="sep">›</span> Ajouter</span></p></li>
+      <li><p>Vérifier l'affichage de la page — les filtres et badges doivent fonctionner</p></li>
+    </ol>
+
+    <div class="note">
+      <strong>Vérification ACF</strong>
+      Si les champs ACF n'apparaissent pas sur la fiche meuble, vérifier que la règle d'affichage du groupe de champs est bien "Type de publication → Meuble".
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

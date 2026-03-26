@@ -1,0 +1,359 @@
+/**
+ * Hiermat — Relooking Meubles — CSS
+ * À placer dans le thème ou à enqueue via functions.php.
+ *
+ * Variables reprises de la charte graphique Hiermat v2.
+ */
+
+:root {
+  --ivoire:       #F7F5F0;
+  --ivoire-fonce: #EDE9DF;
+  --noir:         #131302;
+  --vert:         #879A89;
+  --vert-fonce:   #3E5240;
+  --vert-clair:   #D6DED7;
+  --or:           #7A6A34;
+  --serif:        'Cormorant Garamond', Georgia, serif;
+  --mono:         'Courier Prime', Courier, monospace;
+  --sans:         'Jost', system-ui, sans-serif;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   EN-TÊTE PAGE RELOOKING
+══════════════════════════════════════════════════════════ */
+
+.relooking-page {
+  background: var(--ivoire);
+  min-height: 100vh;
+}
+
+.relooking-hero {
+  padding: 60px 40px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--ivoire-fonce);
+}
+
+.relooking-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--vert);
+  margin-bottom: 10px;
+}
+
+.relooking-title {
+  font-family: var(--serif);
+  font-size: 46px;
+  font-weight: 400;
+  letter-spacing: .06em;
+  color: var(--noir);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.relooking-sub {
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--noir);
+  opacity: .65;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   BARRE DE FILTRES
+══════════════════════════════════════════════════════════ */
+
+.relooking-filters {
+  background: var(--ivoire-fonce);
+  border-bottom: 1px solid #D6D1C7;
+  position: sticky;
+  top: 0;          /* colle sous la nav principale si elle est sticky aussi */
+  z-index: 5;
+}
+
+.filters-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--vert);
+}
+
+.filter-select {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--noir);
+  background: var(--ivoire);
+  border: 1px solid var(--or);
+  border-radius: 3px;
+  padding: 7px 30px 7px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  /* Chevron SVG inline */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A6A34' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color .2s;
+}
+
+.filter-select:hover,
+.filter-select:focus {
+  border-color: var(--vert-fonce);
+  outline: none;
+}
+
+.filter-count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--vert);
+  letter-spacing: .06em;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   GRILLE MEUBLES
+══════════════════════════════════════════════════════════ */
+
+.relooking-grid-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 40px 80px;
+}
+
+.meubles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .meubles-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 580px) {
+  .meubles-grid { grid-template-columns: 1fr; }
+  .relooking-hero,
+  .filters-inner,
+  .relooking-grid-section { padding-left: 20px; padding-right: 20px; }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   CARTE MEUBLE
+══════════════════════════════════════════════════════════ */
+
+.meuble-card {
+  background: #fff;
+  border: 1px solid #E0DDD6;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: box-shadow .25s, transform .25s;
+}
+
+.meuble-card:hover {
+  box-shadow: 0 6px 24px rgba(19, 19, 2, .08);
+  transform: translateY(-2px);
+}
+
+/* Meuble vendu : légèrement atténué */
+.meuble-card.statut-vendu {
+  opacity: .65;
+}
+
+.meuble-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Image */
+.meuble-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--ivoire-fonce);
+}
+
+.meuble-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+
+.meuble-card:hover .meuble-img {
+  transform: scale(1.03);
+}
+
+.meuble-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: .3em;
+  color: var(--vert);
+  opacity: .4;
+}
+
+/* Infos */
+.meuble-info {
+  padding: 18px 20px 20px;
+}
+
+.meuble-type {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--vert);
+  margin-bottom: 5px;
+}
+
+.meuble-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--noir);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.meuble-travaux {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--noir);
+  opacity: .6;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.meuble-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ivoire-fonce);
+}
+
+.meuble-prix {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--or);
+  letter-spacing: .04em;
+}
+
+.meuble-voir {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--vert);
+  letter-spacing: .08em;
+  transition: color .2s;
+}
+
+.meuble-card:hover .meuble-voir {
+  color: var(--or);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   BADGES STATUT
+   Superposés sur la photo, coin supérieur gauche.
+══════════════════════════════════════════════════════════ */
+
+.hiermat-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  line-height: 1;
+  /* Fond par défaut (fallback) */
+  background: var(--or);
+  color: var(--ivoire);
+}
+
+/* Disponible — or / ivoire (mise en avant maximale) */
+.hiermat-badge.statut-disponible {
+  background: var(--or);           /* #7A6A34 */
+  color: var(--ivoire);            /* #F7F5F0 */
+}
+
+/* Réservé — vert foncé / ivoire */
+.hiermat-badge.statut-reserve {
+  background: var(--vert-fonce);   /* #3E5240 */
+  color: var(--ivoire);
+}
+
+/* En cours — vert moyen / ivoire */
+.hiermat-badge.statut-en_cours {
+  background: var(--vert);         /* #879A89 */
+  color: var(--ivoire);
+}
+
+/* Vendu — gris / ivoire (discret) */
+.hiermat-badge.statut-vendu {
+  background: #5A5A5A;
+  color: var(--ivoire);
+  opacity: .8;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   ÉTAT VIDE
+══════════════════════════════════════════════════════════ */
+
+.meubles-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-text {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--noir);
+  opacity: .5;
+  margin-bottom: 10px;
+}
+
+.empty-sub {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--vert);
+  letter-spacing: .06em;
+}
