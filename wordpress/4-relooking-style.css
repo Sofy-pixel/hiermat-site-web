@@ -1,6 +1,7 @@
 /**
  * Hiermat — Relooking Meubles — CSS
- * À placer dans le thème ou à enqueue via functions.php.
+ * À placer dans le dossier du thème enfant Blocksy.
+ * Chargé uniquement sur la page template "Page Relooking Meubles".
  *
  * Variables reprises de la charte graphique Hiermat v2.
  */
@@ -20,7 +21,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   EN-TÊTE PAGE RELOOKING
+   PAGE WRAPPER
 ══════════════════════════════════════════════════════════ */
 
 .relooking-page {
@@ -28,8 +29,13 @@
   min-height: 100vh;
 }
 
+
+/* ══════════════════════════════════════════════════════════
+   EN-TÊTE PAGE
+══════════════════════════════════════════════════════════ */
+
 .relooking-hero {
-  padding: 60px 40px 40px;
+  padding: 60px 40px 48px;
   max-width: 1100px;
   margin: 0 auto;
   border-bottom: 1px solid var(--ivoire-fonce);
@@ -65,108 +71,68 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   BARRE DE FILTRES
+   BLOC FRAÎCHEMENT CHINÉES
 ══════════════════════════════════════════════════════════ */
 
-.relooking-filters {
+.relooking-chine {
   background: var(--ivoire-fonce);
   border-bottom: 1px solid #D6D1C7;
-  position: sticky;
-  top: 0;          /* colle sous la nav principale si elle est sticky aussi */
-  z-index: 5;
+  padding: 60px 40px;
 }
 
-.filters-inner {
+.chine-header {
   max-width: 1100px;
-  margin: 0 auto;
-  padding: 16px 40px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  margin: 0 auto 40px;
 }
 
-.filter-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.filter-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--vert);
-}
-
-.filter-select {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .04em;
-  color: var(--noir);
-  background: var(--ivoire);
-  border: 1px solid var(--or);
-  border-radius: 3px;
-  padding: 7px 30px 7px 12px;
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
-  /* Chevron SVG inline */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A6A34' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  transition: border-color .2s;
-}
-
-.filter-select:hover,
-.filter-select:focus {
-  border-color: var(--vert-fonce);
-  outline: none;
-}
-
-.filter-count {
-  margin-left: auto;
+.chine-label {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--vert);
-  letter-spacing: .06em;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 8px;
 }
 
+.chine-title {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--noir);
+  letter-spacing: .05em;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
 
-/* ══════════════════════════════════════════════════════════
-   GRILLE MEUBLES
-══════════════════════════════════════════════════════════ */
+.chine-sub {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--noir);
+  opacity: .6;
+  max-width: 440px;
+  line-height: 1.7;
+}
 
-.relooking-grid-section {
+/* Grille des cartes "À personnaliser" */
+.chine-grid {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 40px 40px 80px;
-}
-
-.meubles-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
 @media (max-width: 900px) {
-  .meubles-grid { grid-template-columns: repeat(2, 1fr); }
+  .chine-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 580px) {
-  .meubles-grid { grid-template-columns: 1fr; }
-  .relooking-hero,
-  .filters-inner,
-  .relooking-grid-section { padding-left: 20px; padding-right: 20px; }
+  .chine-grid { grid-template-columns: 1fr; }
+  .relooking-chine { padding-left: 20px; padding-right: 20px; }
 }
 
-
-/* ══════════════════════════════════════════════════════════
-   CARTE MEUBLE
-══════════════════════════════════════════════════════════ */
-
-.meuble-card {
+/* Carte individuelle */
+.chine-card {
   background: #fff;
   border: 1px solid #E0DDD6;
   border-radius: 6px;
@@ -174,31 +140,25 @@
   transition: box-shadow .25s, transform .25s;
 }
 
-.meuble-card:hover {
+.chine-card:hover {
   box-shadow: 0 6px 24px rgba(19, 19, 2, .08);
   transform: translateY(-2px);
 }
 
-/* Meuble vendu : légèrement atténué */
-.meuble-card.statut-vendu {
-  opacity: .65;
-}
-
-.meuble-card-link {
+.chine-card-link {
   display: block;
   text-decoration: none;
   color: inherit;
 }
 
-/* Image */
-.meuble-img-wrap {
+.chine-img-wrap {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: var(--ivoire-fonce);
 }
 
-.meuble-img {
+.chine-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -206,11 +166,11 @@
   transition: transform .4s ease;
 }
 
-.meuble-card:hover .meuble-img {
+.chine-card:hover .chine-img {
   transform: scale(1.03);
 }
 
-.meuble-img-placeholder {
+.chine-img-placeholder {
   width: 100%;
   height: 100%;
   display: flex;
@@ -223,21 +183,20 @@
   opacity: .4;
 }
 
-/* Infos */
-.meuble-info {
+.chine-info {
   padding: 18px 20px 20px;
 }
 
-.meuble-type {
+.chine-cat {
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--vert);
+  color: var(--or);
   margin-bottom: 5px;
 }
 
-.meuble-title {
+.chine-name {
   font-family: var(--serif);
   font-size: 20px;
   font-weight: 400;
@@ -246,47 +205,174 @@
   margin-bottom: 8px;
 }
 
-.meuble-travaux {
+.chine-excerpt {
   font-family: var(--sans);
   font-size: 13px;
   color: var(--noir);
   opacity: .6;
   line-height: 1.55;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 
-.meuble-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--ivoire-fonce);
-}
-
-.meuble-prix {
-  font-family: var(--mono);
-  font-size: 16px;
-  color: var(--or);
-  letter-spacing: .04em;
-}
-
-.meuble-voir {
+.chine-voir {
   font-family: var(--mono);
   font-size: 11px;
   color: var(--vert);
   letter-spacing: .08em;
+  display: block;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ivoire-fonce);
   transition: color .2s;
 }
 
-.meuble-card:hover .meuble-voir {
+.chine-card:hover .chine-voir {
   color: var(--or);
 }
 
 
 /* ══════════════════════════════════════════════════════════
-   BADGES STATUT
+   GRILLE 4 CATÉGORIES
+══════════════════════════════════════════════════════════ */
+
+.relooking-categories {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 40px 80px;
+}
+
+.categories-header {
+  margin-bottom: 36px;
+}
+
+.categories-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--vert);
+  margin-bottom: 8px;
+}
+
+.categories-title {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--noir);
+  letter-spacing: .05em;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 640px) {
+  .categories-grid { grid-template-columns: 1fr; }
+  .relooking-categories { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Carte catégorie — image plein cadre + texte en surimpression */
+.cat-card {
+  display: block;
+  text-decoration: none;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--ivoire-fonce);
+  transition: box-shadow .25s, transform .25s;
+}
+
+.cat-card:hover {
+  box-shadow: 0 8px 32px rgba(19, 19, 2, .14);
+  transform: translateY(-2px);
+}
+
+.cat-img-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s ease;
+}
+
+.cat-card:hover .cat-img {
+  transform: scale(1.04);
+}
+
+.cat-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: .3em;
+  color: var(--vert);
+  opacity: .4;
+}
+
+/* Gradient sombre en bas de l'image */
+.cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 25%,
+    rgba(19, 19, 2, .70) 100%
+  );
+  transition: background .3s;
+}
+
+.cat-card:hover .cat-overlay {
+  background: linear-gradient(
+    to bottom,
+    transparent 15%,
+    rgba(19, 19, 2, .80) 100%
+  );
+}
+
+/* Texte superposé sur l'image */
+.cat-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 28px;
+  z-index: 2;
+}
+
+.cat-name {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: .05em;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.cat-count {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .65);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   BADGES STATUT (taxonomie "disponibilite")
    Superposés sur la photo, coin supérieur gauche.
+   Les slugs correspondent aux termes CPT UI.
 ══════════════════════════════════════════════════════════ */
 
 .hiermat-badge {
@@ -301,31 +387,30 @@
   padding: 4px 10px;
   border-radius: 3px;
   line-height: 1;
-  /* Fond par défaut (fallback) */
   background: var(--or);
   color: var(--ivoire);
 }
 
-/* Disponible — or / ivoire (mise en avant maximale) */
+/* À personnaliser — or (mise en avant maximale) */
+.hiermat-badge.statut-a-personnaliser {
+  background: var(--or);
+  color: var(--ivoire);
+}
+
+/* Disponible — vert foncé */
 .hiermat-badge.statut-disponible {
-  background: var(--or);           /* #7A6A34 */
-  color: var(--ivoire);            /* #F7F5F0 */
+  background: var(--vert-fonce);
+  color: var(--ivoire);
 }
 
-/* Réservé — vert foncé / ivoire */
+/* Réservé — vert moyen */
 .hiermat-badge.statut-reserve {
-  background: var(--vert-fonce);   /* #3E5240 */
+  background: var(--vert);
   color: var(--ivoire);
 }
 
-/* En cours — vert moyen / ivoire */
-.hiermat-badge.statut-en_cours {
-  background: var(--vert);         /* #879A89 */
-  color: var(--ivoire);
-}
-
-/* Vendu — gris / ivoire (discret) */
-.hiermat-badge.statut-vendu {
+/* Déjà vendu — gris discret */
+.hiermat-badge.statut-deja-vendu {
   background: #5A5A5A;
   color: var(--ivoire);
   opacity: .8;
@@ -333,27 +418,16 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   ÉTAT VIDE
+   MOBILE — ajustements globaux
 ══════════════════════════════════════════════════════════ */
 
-.meubles-empty {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 80px 20px;
-}
+@media (max-width: 580px) {
+  .relooking-hero {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 
-.empty-text {
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 400;
-  color: var(--noir);
-  opacity: .5;
-  margin-bottom: 10px;
-}
-
-.empty-sub {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--vert);
-  letter-spacing: .06em;
+  .relooking-title { font-size: 34px; }
+  .chine-title,
+  .categories-title { font-size: 28px; }
 }

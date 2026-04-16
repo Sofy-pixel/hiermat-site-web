@@ -2,8 +2,13 @@
 /**
  * Template Name: Page Relooking Meubles
  *
- * Placer ce fichier dans le dossier de votre thème (ou thème enfant).
- * Dans WordPress admin : Pages > Ajouter > choisir ce modèle dans "Attributs de page".
+ * Placer ce fichier dans le dossier de votre thème enfant Blocksy.
+ * Dans WordPress admin : Pages > Relooking Meubles > Attributs > choisir ce modèle.
+ *
+ * Requiert :
+ *  - CPT UI : post type "meuble" (slug : meuble)
+ *  - CPT UI : taxonomie "categorie-meuble" (4 termes)
+ *  - CPT UI : taxonomie "disponibilite" (dont le terme "a-personnaliser")
  *
  * @package Hiermat
  */
@@ -19,145 +24,152 @@ get_header();
     <h1 class="relooking-title">Relooking Meubles</h1>
     <p class="relooking-sub">
       Chaque pièce est sélectionnée, restaurée et patinée à la main dans notre atelier.
-      Filtrez par type ou par disponibilité.
     </p>
   </section>
 
-  <!-- ── BARRE DE FILTRES ──────────────────────────────────── -->
-  <section class="relooking-filters">
-    <div class="filters-inner">
 
-      <!-- Filtre type de meuble -->
-      <div class="filter-group">
-        <label class="filter-label" for="filter-type">Type</label>
-        <select id="filter-type" class="filter-select">
-          <option value="">Tous les meubles</option>
-          <option value="chaise">Chaise</option>
-          <option value="fauteuil">Fauteuil</option>
-          <option value="table">Table</option>
-          <option value="commode">Commode</option>
-          <option value="armoire">Armoire</option>
-          <option value="buffet">Buffet</option>
-          <option value="autre">Autre</option>
-        </select>
-      </div>
+  <!-- ── BLOC FRAÎCHEMENT CHINÉES ──────────────────────────── -->
+  <?php
+  $a_personnaliser = new WP_Query( array(
+      'post_type'      => 'meuble',
+      'posts_per_page' => -1,
+      'post_status'    => 'publish',
+      'orderby'        => 'date',
+      'order'          => 'DESC',
+      'tax_query'      => array(
+          array(
+              'taxonomy' => 'disponibilite',
+              'field'    => 'slug',
+              'terms'    => 'a-personnaliser',
+          ),
+      ),
+  ) );
 
-      <!-- Filtre statut -->
-      <div class="filter-group">
-        <label class="filter-label" for="filter-statut">Statut</label>
-        <select id="filter-statut" class="filter-select">
-          <option value="">Tous les statuts</option>
-          <option value="disponible">Disponible</option>
-          <option value="reserve">Réservé</option>
-          <option value="en_cours">En cours</option>
-          <option value="vendu">Vendu</option>
-        </select>
-      </div>
+  if ( $a_personnaliser->have_posts() ) :
+  ?>
 
-      <!-- Compteur résultats -->
-      <p class="filter-count">
-        <span id="meuble-count">—</span>
+  <section class="relooking-chine">
+    <div class="chine-header">
+      <p class="chine-label">Fraîchement chinées</p>
+      <h2 class="chine-title">À personnaliser</h2>
+      <p class="chine-sub">
+        Ces pièces viennent d'arriver à l'atelier — elles attendent leur transformation.
       </p>
-
     </div>
+
+    <div class="chine-grid">
+
+      <?php while ( $a_personnaliser->have_posts() ) : $a_personnaliser->the_post();
+
+          // Catégorie du meuble
+          $cats      = wp_get_post_terms( get_the_ID(), 'categorie-meuble' );
+          $cat_label = ( ! empty( $cats ) && ! is_wp_error( $cats ) ) ? $cats[0]->name : '';
+      ?>
+
+        <article class="chine-card">
+          <a href="<?php the_permalink(); ?>" class="chine-card-link" aria-label="<?php the_title_attribute(); ?>">
+
+            <div class="chine-img-wrap">
+              <?php if ( has_post_thumbnail() ) : ?>
+                <?php the_post_thumbnail( 'medium_large', array( 'class' => 'chine-img', 'alt' => get_the_title() ) ); ?>
+              <?php else : ?>
+                <div class="chine-img-placeholder">Hiermat</div>
+              <?php endif; ?>
+              <span class="hiermat-badge statut-a-personnaliser">À personnaliser</span>
+            </div>
+
+            <div class="chine-info">
+              <?php if ( $cat_label ) : ?>
+                <p class="chine-cat"><?php echo esc_html( $cat_label ); ?></p>
+              <?php endif; ?>
+              <h3 class="chine-name"><?php the_title(); ?></h3>
+              <?php if ( has_excerpt() ) : ?>
+                <p class="chine-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 12 ) ); ?></p>
+              <?php endif; ?>
+              <span class="chine-voir">Voir la fiche →</span>
+            </div>
+
+          </a>
+        </article>
+
+      <?php endwhile; wp_reset_postdata(); ?>
+
+    </div><!-- .chine-grid -->
   </section>
 
-  <!-- ── GRILLE MEUBLES ────────────────────────────────────── -->
-  <section class="relooking-grid-section">
-    <div class="meubles-grid">
+  <?php endif; ?>
 
-      <?php
-      // Requête : tous les meubles publiés
-      $args = array(
-          'post_type'      => 'meuble',
-          'posts_per_page' => -1,           // Tous les meubles
-          'post_status'    => 'publish',
-          'orderby'        => 'date',
-          'order'          => 'DESC',
-      );
 
-      $meubles = new WP_Query( $args );
+  <!-- ── GRILLE 4 CATÉGORIES ───────────────────────────────── -->
+  <?php
+  $categories = get_terms( array(
+      'taxonomy'   => 'categorie-meuble',
+      'hide_empty' => false,
+      'orderby'    => 'name',
+      'order'      => 'ASC',
+  ) );
 
-      if ( $meubles->have_posts() ) :
+  if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) :
+  ?>
 
-          while ( $meubles->have_posts() ) : $meubles->the_post();
+  <section class="relooking-categories">
+    <div class="categories-header">
+      <p class="categories-label">Explorer par type</p>
+      <h2 class="categories-title">Nos catégories</h2>
+    </div>
 
-              // Lire les champs ACF
-              $type_meuble = get_field( 'type_meuble' );    // ex: "commode"
-              $statut      = get_field( 'statut_meuble' );  // ex: "disponible"
-              $prix        = get_field( 'prix_meuble' );    // ex: 380
-              $travaux     = get_field( 'travaux_description' );
+    <div class="categories-grid">
 
-              // Étiquettes lisibles
-              $type_labels = array(
-                  'chaise'   => 'Chaise',
-                  'fauteuil' => 'Fauteuil',
-                  'table'    => 'Table',
-                  'commode'  => 'Commode',
-                  'armoire'  => 'Armoire',
-                  'buffet'   => 'Buffet',
-                  'autre'    => 'Autre',
-              );
-              $type_label = isset( $type_labels[ $type_meuble ] ) ? $type_labels[ $type_meuble ] : $type_meuble;
-              ?>
+      <?php foreach ( $categories as $cat ) :
 
-              <article
-                  class="meuble-card statut-<?php echo esc_attr( $statut ); ?>"
-                  data-type="<?php echo esc_attr( $type_meuble ); ?>"
-                  data-statut="<?php echo esc_attr( $statut ); ?>"
-              >
-                  <!-- Lien vers la fiche meuble -->
-                  <a href="<?php the_permalink(); ?>" class="meuble-card-link" aria-label="<?php the_title_attribute(); ?>">
+          // Image représentative = première fiche publiée de la catégorie
+          $cat_query = new WP_Query( array(
+              'post_type'      => 'meuble',
+              'posts_per_page' => 1,
+              'post_status'    => 'publish',
+              'orderby'        => 'rand',
+              'tax_query'      => array(
+                  array(
+                      'taxonomy' => 'categorie-meuble',
+                      'field'    => 'term_id',
+                      'terms'    => $cat->term_id,
+                  ),
+              ),
+          ) );
+      ?>
 
-                      <!-- Image + badge superposé -->
-                      <div class="meuble-img-wrap">
-                          <?php if ( has_post_thumbnail() ) : ?>
-                              <?php the_post_thumbnail( 'medium', array( 'class' => 'meuble-img', 'alt' => get_the_title() ) ); ?>
-                          <?php else : ?>
-                              <div class="meuble-img-placeholder">Hiermat</div>
-                          <?php endif; ?>
+        <a href="<?php echo esc_url( get_term_link( $cat ) ); ?>" class="cat-card">
 
-                          <!-- Badge statut (généré par la fonction helper) -->
-                          <?php echo hiermat_badge_statut( get_the_ID() ); ?>
-                      </div>
-
-                      <!-- Infos meuble -->
-                      <div class="meuble-info">
-                          <p class="meuble-type"><?php echo esc_html( $type_label ); ?></p>
-                          <h2 class="meuble-title"><?php the_title(); ?></h2>
-
-                          <?php if ( $travaux ) : ?>
-                              <p class="meuble-travaux"><?php echo esc_html( wp_trim_words( $travaux, 12 ) ); ?></p>
-                          <?php endif; ?>
-
-                          <div class="meuble-footer">
-                              <?php if ( $prix ) : ?>
-                                  <span class="meuble-prix"><?php echo esc_html( number_format( $prix, 0, ',', ' ' ) ); ?> €</span>
-                              <?php endif; ?>
-                              <span class="meuble-voir">Voir la fiche →</span>
-                          </div>
-                      </div>
-
-                  </a>
-              </article>
-
-              <?php
-          endwhile;
-
-          wp_reset_postdata();
-
-      else : ?>
-
-          <!-- État vide -->
-          <div class="meubles-empty">
-              <p class="empty-text">Aucun meuble trouvé.</p>
-              <p class="empty-sub">Revenez bientôt, de nouvelles pièces arrivent régulièrement.</p>
+          <div class="cat-img-wrap">
+            <?php if ( $cat_query->have_posts() ) :
+                $cat_query->the_post();
+                if ( has_post_thumbnail() ) :
+                    the_post_thumbnail( 'medium_large', array( 'class' => 'cat-img', 'alt' => esc_attr( $cat->name ) ) );
+                else : ?>
+                    <div class="cat-img-placeholder">Hiermat</div>
+                <?php endif;
+                wp_reset_postdata();
+            else : ?>
+                <div class="cat-img-placeholder">Hiermat</div>
+            <?php endif; ?>
+            <div class="cat-overlay"></div>
           </div>
 
-      <?php endif; ?>
+          <div class="cat-info">
+            <h3 class="cat-name"><?php echo esc_html( $cat->name ); ?></h3>
+            <span class="cat-count">
+              <?php echo absint( $cat->count ); ?> meuble<?php echo $cat->count > 1 ? 's' : ''; ?>
+            </span>
+          </div>
 
-    </div><!-- .meubles-grid -->
+        </a>
+
+      <?php endforeach; ?>
+
+    </div><!-- .categories-grid -->
   </section>
+
+  <?php endif; ?>
 
 </main>
 
